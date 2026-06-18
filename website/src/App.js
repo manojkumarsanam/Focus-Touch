@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 const REPO_URL = 'https://github.com/manojkumarsanam/Focus-Touch';
@@ -23,6 +23,35 @@ function FeatureCard({ icon, title, accent, children }) {
 
 function CodeBlock({ children }) {
   return <pre className="code-block"><code>{children}</code></pre>;
+}
+
+function ArrowUpIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  );
+}
+
+function BackToTopButton() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <button
+      className={`back-to-top ${visible ? 'visible' : ''}`}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label="Back to top"
+    >
+      <ArrowUpIcon />
+    </button>
+  );
 }
 
 function InstallTabs() {
@@ -61,10 +90,14 @@ export default function App() {
       <div className="bg-glow glow-blue" />
 
       <header className="nav">
-        <div className="nav-brand">
+        <button
+          className="nav-brand"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to home"
+        >
           <img src="/icon128.png" alt="" className="nav-logo" />
           <span>Focus Touch</span>
-        </div>
+        </button>
         <a className="nav-github" href={REPO_URL} target="_blank" rel="noopener noreferrer">
           <GitHubIcon /> View on GitHub
         </a>
@@ -165,6 +198,8 @@ export default function App() {
           <GitHubIcon /> github.com/manojkumarsanam/Focus-Touch
         </a>
       </footer>
+
+      <BackToTopButton />
     </div>
   );
 }
