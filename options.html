@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Touch — Settings</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Inter', system-ui, sans-serif;
+    background: #0a0a0c;
+    color: #fff;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .title-row img { width: 32px; height: 32px; border-radius: 8px; }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .subtitle { color: #777; font-size: 13px; margin-bottom: 32px; }
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .card h2 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .card .desc { font-size: 12px; color: #777; margin-bottom: 16px; line-height: 1.5; }
+
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .row:last-child { border-bottom: none; }
+  .row-label { font-size: 13px; color: rgba(255,255,255,0.85); }
+  .row-sub { font-size: 11px; color: #666; margin-top: 2px; }
+
+  .toggle { width: 38px; height: 22px; border-radius: 100px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.1); cursor: pointer; position: relative; transition: background 0.2s, border-color 0.2s; flex-shrink: 0; }
+  .toggle.on { background: #34c759; border-color: #34c759; }
+  .toggle::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 1px; left: 1px; transition: transform 0.2s; }
+  .toggle.on::after { transform: translateX(16px); }
+
+  .input-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .input-field { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 9px 12px; color: #fff; font-size: 13px; font-family: inherit; outline: none; }
+  .input-field:focus { border-color: rgba(255,59,48,0.5); }
+
+  .btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: #ff3b30; color: #fff; }
+  .btn-secondary { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+  .btn-danger { background: rgba(255,59,48,0.12); color: #ff3b30; border: 1px solid rgba(255,59,48,0.25); }
+
+  .site-list { display: flex; flex-direction: column; gap: 6px; }
+  .site-tag { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 8px 12px; }
+  .site-tag-name { font-size: 12px; }
+  .site-default { color: rgba(255,59,48,0.6); font-size: 10px; }
+  .site-remove { background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; font-size: 14px; }
+  .site-remove:hover { color: #ff3b30; }
+
+  .stats-grid { display: flex; gap: 10px; }
+  .stat-box { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 10px; text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 700; }
+  .stat-label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+  .emergency-log { font-size: 11px; color: #888; max-height: 140px; overflow-y: auto; }
+  .emergency-log .entry { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .emergency-log .entry .date { color: #555; }
+
+  .privacy-list { font-size: 12px; color: #999; line-height: 1.8; }
+  .privacy-list li { margin-left: 18px; }
+
+  footer { text-align: center; color: #555; font-size: 11px; margin-top: 30px; }
+  footer a { color: #888; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title-row">
+    <img src="icons/icon48.png" alt="">
+    <h1>Focus Touch</h1>
+  </div>
+  <div class="subtitle">Settings — everything here is stored only on this device.</div>
+
+  <div class="card">
+    <h2>Your stats</h2>
+    <div class="desc">Tracked locally to keep you motivated. Never leaves your browser.</div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2>Blocked sites</h2>
+    <div class="desc">These are blocked whenever Focus Lock is active. Defaults can't be removed; add your own below.</div>
+    <div class="site-list" id="siteList"></div>
+    <div class="input-row" style="margin-top:14px">
+      <input class="input-field" id="siteInput" placeholder="e.g. tiktok.com">
+      <button class="btn btn-primary" id="siteAdd">Add</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>YouTube Clean Mode</h2>
+    <div class="desc">Hides the home feed, Shorts, sidebar, comments and end cards across all of YouTube.</div>
+    <div class="row">
+      <div>
+        <div class="row-label">Enabled</div>
+        <div class="row-sub">Toggle from the bubble menu too</div>
+      </div>
+      <div class="toggle" id="ytToggle"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Default timers</h2>
+    <div class="desc">Used as the starting values whenever you open the focus timer.</div>
+    <div class="input-row">
+      <div style="flex:1">
+        <div class="row-sub" style="margin-bottom:6px">Pomodoro work (min)</div>
+        <input class="input-field" id="pomoWork" type="number" min="1" max="120">
+      </div>
+      <div style="flex:1">
+        <div class="row-sub" style="margin-bottom:6px">Pomodoro break (min)</div>
+        <input class="input-field" id="pomoBreak" type="number" min="1" max="60">
+      </div>
+    </div>
+    <div class="input-row">
+      <div style="flex:1">
+        <div class="row-sub" style="margin-bottom:6px">Custom session (min)</div>
+        <input class="input-field" id="customMins" type="number" min="1" max="480">
+      </div>
+    </div>
+    <button class="btn btn-secondary" id="saveTimers">Save defaults</button>
+  </div>
+
+  <div class="card">
+    <h2>Notifications</h2>
+    <div class="desc">Get a native notification when a session or Pomodoro phase ends.</div>
+    <div class="row">
+      <div class="row-label">Enable notifications</div>
+      <div class="toggle" id="notifToggle"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Emergency override log</h2>
+    <div class="desc">A private record of when you used the emergency stop and why — for your own reflection, kept on-device only.</div>
+    <div class="emergency-log" id="emergencyLog"></div>
+  </div>
+
+  <div class="card">
+    <h2>Privacy</h2>
+    <ul class="privacy-list">
+      <li>No network requests are ever made by this extension.</li>
+      <li>No analytics, telemetry, or third-party scripts.</li>
+      <li>All settings, stats, and logs live in <code>chrome.storage.local</code> on this device only.</li>
+      <li>Site blocking runs entirely through the browser's native <code>declarativeNetRequest</code> API — no traffic is read or proxied.</li>
+    </ul>
+    <div style="margin-top:16px">
+      <button class="btn btn-danger" id="clearData">Clear all data</button>
+    </div>
+  </div>
+
+  <footer>
+    Focus Touch is open source —
+    <a href="https://github.com/manojkumarsanam/Focus-Touch" target="_blank" rel="noopener">view on GitHub</a>
+  </footer>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

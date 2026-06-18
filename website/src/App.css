@@ -1,0 +1,173 @@
+.page {
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-red { width: 600px; height: 600px; background: #ff3b30; top: -200px; left: -150px; }
+.glow-blue { width: 600px; height: 600px; background: #0a84ff; bottom: -250px; right: -150px; }
+
+/* ── Nav ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(10,10,12,0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
+.nav-logo { width: 26px; height: 26px; border-radius: 7px; }
+.nav-github {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75);
+  text-decoration: none; padding: 7px 14px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-github:hover { background: rgba(255,255,255,0.09); color: #fff; }
+
+main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Hero ── */
+.hero { text-align: center; padding: 88px 0 32px; }
+.hero-badge {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 100px;
+  padding: 6px 16px; margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.08;
+  margin-bottom: 22px;
+}
+.accent-red { color: #ff3b30; }
+.accent-blue { color: #0a84ff; }
+.hero-sub {
+  max-width: 600px; margin: 0 auto 36px; color: rgba(255,255,255,0.55);
+  font-size: 16px; line-height: 1.65;
+}
+.hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 24px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, opacity 0.15s, background 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg, #ff3b30, #ff6b5e); color: #fff; box-shadow: 0 8px 24px rgba(255,59,48,0.3); }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* ── Bubble demo ── */
+.bubble-demo { display: flex; justify-content: center; padding: 40px 0 80px; }
+.demo-bubble { position: relative; width: 220px; height: 220px; }
+.demo-core {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; background: rgba(20,20,24,0.9);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  box-shadow: 0 16px 50px rgba(255,59,48,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+  animation: pulseCore 3s ease-in-out infinite;
+}
+@keyframes pulseCore {
+  0%, 100% { box-shadow: 0 16px 50px rgba(255,59,48,0.2), inset 0 1px 0 rgba(255,255,255,0.08); }
+  50% { box-shadow: 0 16px 60px rgba(255,59,48,0.4), inset 0 1px 0 rgba(255,255,255,0.12); }
+}
+.demo-dot {
+  position: absolute; width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(24,24,28,0.92); border: 1.5px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  animation: floatDot 4s ease-in-out infinite;
+}
+.demo-dot-1 { left: 50%; top: 0; transform: translateX(-50%); animation-delay: 0s; }
+.demo-dot-2 { right: 8px; top: 30%; animation-delay: 0.4s; }
+.demo-dot-3 { right: 30px; bottom: 6px; animation-delay: 0.8s; }
+.demo-dot-4 { left: 30px; bottom: 6px; animation-delay: 1.2s; }
+.demo-dot-5 { left: 8px; top: 30%; animation-delay: 1.6s; }
+@keyframes floatDot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* ── Features ── */
+.features { padding: 40px 0; }
+.features h2, .how-it-works h2, .install h2, .cta-final h2 {
+  text-align: center; font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 40px;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px; padding: 26px 22px; transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.feature-icon { font-size: 26px; margin-bottom: 14px; }
+.feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+.feature-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* ── How it works ── */
+.how-it-works { padding: 60px 0; }
+.how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.how-step {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 18px 20px;
+}
+.how-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,59,48,0.12); border: 1px solid rgba(255,59,48,0.3); color: #ff3b30;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.how-step p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.how-step code { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+/* ── Install ── */
+.install { padding: 60px 0; text-align: center; }
+.install-sub { color: rgba(255,255,255,0.45); font-size: 14px; margin-bottom: 36px; margin-top: -20px; }
+.install-tabs { max-width: 520px; margin: 0 auto 24px; text-align: left; }
+.install-tab-bar { display: flex; gap: 6px; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+.install-tab-bar button {
+  flex: 1; padding: 9px; border: none; background: transparent; border-radius: 8px;
+  color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.install-tab-bar button.active { background: rgba(255,255,255,0.1); color: #fff; }
+.install-steps { padding-left: 20px; color: rgba(255,255,255,0.65); font-size: 13.5px; line-height: 2; }
+.install-steps code { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+.code-block {
+  max-width: 520px; margin: 0 auto; text-align: left;
+  background: #0e0e11; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+  padding: 16px 20px; font-size: 13px; color: #9d9da3; overflow-x: auto;
+}
+
+/* ── Final CTA ── */
+.cta-final { padding: 70px 0 100px; text-align: center; }
+.cta-final .btn { margin: 0 auto; }
+
+/* ── Footer ── */
+.footer {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 980px; margin: 0 auto; padding: 28px 24px 50px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 12px; color: rgba(255,255,255,0.35);
+}
+.footer-link { display: flex; align-items: center; gap: 6px; text-decoration: none; color: rgba(255,255,255,0.45); }
+.footer-link:hover { color: #fff; }
+
+@media (max-width: 760px) {
+  .hero h1 { font-size: 36px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .how-grid { grid-template-columns: 1fr; }
+  .nav { padding: 14px 18px; }
+}

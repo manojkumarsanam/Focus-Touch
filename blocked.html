@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blocked — Focus Touch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #080808;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: #ff3b30; top: -100px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: #6e40c9; bottom: -80px; right: -80px; }
+
+  .container {
+    position: relative;
+    text-align: center;
+    padding: 48px;
+    z-index: 1;
+  }
+
+  .lock-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 59, 48, 0.12);
+    border: 1.5px solid rgba(255, 59, 48, 0.3);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.2); }
+    50% { box-shadow: 0 0 0 16px rgba(255, 59, 48, 0); }
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto 40px;
+  }
+
+  .timer-display {
+    font-size: 56px;
+    font-weight: 300;
+    letter-spacing: -2px;
+    color: #fff;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 40px;
+  }
+
+  .phase-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff3b30;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .go-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    transition: color 0.2s;
+  }
+  .go-back:hover { color: #888; }
+
+  .site-name {
+    font-size: 13px;
+    color: #ff3b30;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<div class="container">
+  <div class="lock-icon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+  </div>
+
+  <div class="site-name" id="siteName"></div>
+  <h1>Focus Lock Active</h1>
+  <p>This site is blocked until your focus session ends. Stay with it.</p>
+
+  <div class="phase-badge">
+    <div class="phase-dot"></div>
+    <span id="phaseLabel">Focus session in progress</span>
+  </div>
+
+  <div class="timer-display" id="countdown">--:--</div>
+  <div class="timer-label">remaining</div>
+
+  <button class="go-back" id="goBack">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 5l-7 7 7 7"/>
+    </svg>
+    Go back
+  </button>
+  <p style="margin-top:24px;font-size:11px;color:#444;max-width:320px;">
+    Genuine emergency? Open the Focus Touch bubble on any tab and use the hold-to-confirm emergency override.
+  </p>
+</div>
+
+<script src="blocked.js"></script>
+</body>
+</html>

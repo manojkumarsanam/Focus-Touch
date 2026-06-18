@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Focus Touch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 300px;
+    font-family: -apple-system, 'Inter', system-ui, sans-serif;
+    background: #0c0c0e;
+    color: #fff;
+  }
+  .header {
+    padding: 16px 18px 12px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .header img { width: 24px; height: 24px; border-radius: 6px; }
+  .header h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.15); margin-left: auto; }
+  .status-dot.active { background: #ff3b30; box-shadow: 0 0 8px rgba(255,59,48,0.6); animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .body { padding: 16px 18px; }
+
+  .timer-big { text-align: center; font-size: 40px; font-weight: 300; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .timer-sub { text-align: center; font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+
+  .stats-grid { display: flex; gap: 8px; margin-bottom: 16px; }
+  .stat-box { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .stat-num { font-size: 17px; font-weight: 700; }
+  .stat-label { font-size: 9px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+
+  .quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .quick-btn { flex: 1; padding: 9px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .quick-btn:hover { background: rgba(255,255,255,0.09); }
+
+  .btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+  .btn-secondary { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.08); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  .lock-msg { font-size: 12px; color: rgba(255,255,255,0.45); text-align: center; line-height: 1.5; margin-bottom: 12px; }
+
+  .footer { padding: 10px 18px 14px; display: flex; justify-content: space-between; }
+  .link { font-size: 11px; color: rgba(255,255,255,0.35); text-decoration: underline; text-decoration-style: dotted; cursor: pointer; }
+  .link:hover { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="">
+    <h1>Focus Touch</h1>
+    <div class="status-dot" id="statusDot"></div>
+  </div>
+
+  <div class="body" id="body">Loading…</div>
+
+  <div class="footer">
+    <span class="link" id="openOptions">Settings</span>
+    <span class="link" id="openSource">Source &amp; privacy</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
